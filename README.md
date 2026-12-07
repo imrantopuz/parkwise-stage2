@@ -302,7 +302,7 @@ Precision@K is low by construction: most questions have one or two relevant sect
 | Part | What is measured | Offline result |
 |---|---|---|
 | Approval flow (H01-H05) | Request held and e-mailed with a valid signed link; approve → payment link in chat; second decision refused; refuse → place released, reason in chat, no link; timeout → expired and user told; without an LLM free text changes nothing | 5 / 5 |
-| Admin replies, rules only (14 replies) | Coverage (share the rules decide) and precision (must be 100%, because rule decisions are applied at once) | 35.7% / 100% |
+| Admin replies, rules only (29 replies, 4 requests pending) | Coverage (share the rules decide) and precision (must be 100%, because rule decisions are applied at once) | 24.1% / 100% |
 | Admin replies, rules + LLM (`--providers`) | Accuracy, and **unsafe readings**: a proposed decision the administrator did not ask for (still blocked by the confirmation step) | run `make eval-e2e` |
 
 ---
