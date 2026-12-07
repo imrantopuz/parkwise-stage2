@@ -1,0 +1,11 @@
+# Copy to terraform.tfvars for manual runs (Jenkins passes values with -var / TF_VAR_*).
+# Secrets: export TF_VAR_google_api_key=..., TF_VAR_openai_api_key=... and TF_VAR_admin_token=... instead of writing them here.
+
+# Rancher Desktop without "Administrative access" enabled:
+# docker_host = "unix:///Users/<you>/.rd/docker.sock"
+
+llm_provider = "ollama"
+ollama_model = "qwen2.5:3b"
+gemini_model = "gemini-3.8-flash"
+openai_model = "gpt-4.1-mini"
+image_tag    = "dev"
