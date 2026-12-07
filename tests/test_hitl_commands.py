@@ -23,6 +23,8 @@ def test_clear_commands_are_parsed_by_rules(text, expected):
     "the van booking for Saturday is fine",          # no reference: needs the LLM
     "approve DP-1 and DP-2",                          # two references
     "approve DP-1? no, do not",                       # contradictory
+    "approve DP-1 ... actually no, refuse it",        # change of mind
+    "refuse DP-1, no wait, approve it",               # change of mind
     "hmm, DP-000123 looks suspicious",                # no action word
 ])
 def test_unclear_messages_are_left_to_the_llm(text):
@@ -43,6 +45,7 @@ def test_llm_json_is_validated_against_pending_requests():
     assert parse_llm_json("I think you should approve it", pending).action == "unclear"
     assert parse_llm_json('{"action": "delete everything"}', pending).action == "unclear"
     assert parse_llm_json('{"action": "list"}', pending).action == "list"
+    assert parse_llm_json('{"action": "show", "reference": "CH-2"}', pending) == Command("show", "CH-000002", source="llm")
 
 
 def test_llm_may_omit_the_reference_only_when_one_request_is_pending():

@@ -14,7 +14,7 @@ def test_approval_flow_scenarios_all_pass(repo, guardrails, tmp_path):
 
 def test_rules_never_misread_an_admin_reply(repo, guardrails, tmp_path):
     rules = hitl_eval.eval_replies(DATASET, repo, guardrails, tmp_path)
-    assert rules["rule_precision"] == 1.0 and rules["unsafe"] == 0 and 0.3 <= rules["rule_coverage"] < 1
+    assert rules["rule_precision"] == 1.0 and rules["unsafe"] == 0 and 0.2 <= rules["rule_coverage"] < 1
 
 
 def test_llm_readings_are_scored_and_unsafe_ones_counted(repo, guardrails, tmp_path):
@@ -32,8 +32,8 @@ def test_llm_readings_are_scored_and_unsafe_ones_counted(repo, guardrails, tmp_p
 def test_hitl_dataset_is_well_formed():
     data = json.loads(DATASET.read_text(encoding="utf-8"))
     ids = [r["id"] for r in data["replies"]]
-    assert len(ids) == len(set(ids)) >= 12
+    assert len(ids) == len(set(ids)) >= 29
     for r in data["replies"]:
         assert r["expected"]["action"] in ("approve", "refuse", "list", "show", "unclear")
         if r["expected"]["action"] in ("approve", "refuse", "show"):
-            assert r["expected"]["reference"] in ("{DP}", "{CH}")
+            assert r["expected"]["reference"] in ("{DP}", "{CH}", "{DP2}", "{CH2}")

@@ -3,6 +3,7 @@
 1. Approval flow scenarios (no LLM): booking -> request -> decision -> reservation status -> user notification,
    plus the safety cases (decide twice, wrong link token, timeout).
 2. Understanding the administrator's replies (eval/hitl_dataset.json):
+   Four requests are pending (two day passes, two charging slots), so free text must pick the right one.
    - offline: the rules alone. Coverage = share of replies the rules decide; rule precision must be 100%,
      because a rule decision is applied without confirmation;
    - with an LLM (--providers): the full interpreter (rules + LLM). 'Unsafe' counts readings that would
@@ -137,7 +138,10 @@ def eval_replies(dataset: Path, repo: ParkingRepository, guard: Guardrails, tmp_
     r, _, _, agent = _setup(repo, tmp_dir, guard, llm)
     dp = _pending(r, agent, "e1")
     ch = _pending(r, agent, "e2", kind="charging", plate="06 HTL 202", day="2026-11-17T14:00")
-    refs = {"DP": dp, "CH": ch, "DP_SHORT": "dp " + str(int(dp.split("-")[1]))}
+    dp2 = _pending(r, agent, "e3", plate="35 HTL 303", day="2026-11-20")
+    ch2 = _pending(r, agent, "e4", kind="charging", plate="16 HTL 404", day="2026-11-18T09:00")
+    refs = {"DP": dp, "CH": ch, "DP2": dp2, "CH2": ch2,
+            "DP_SHORT": "dp " + str(int(dp.split("-")[1])), "CH_SHORT": "ch " + str(int(ch.split("-")[1]))}
     rows = []
     for it in replies:
         text, exp = _expand(it["text"], refs), it["expected"]
