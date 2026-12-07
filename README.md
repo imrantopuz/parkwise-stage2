@@ -20,7 +20,7 @@ Streamlit. CI/CD with **Jenkins**, infrastructure as code with **Terraform** (Do
 | 3. Provide information + collect reservation input | `graph/facts.py` (exact SQL facts), `graph/booking.py` (slot filling) |
 | 4. Guardrails with pre-trained NLP | Presidio + spaCy NER (`guardrails/`), applied to input, output and ingestion |
 | 5. Evaluation (performance + Recall@K / Precision@K) | `evaluation/run.py` → `reports/eval/report.md` |
-| Extras: README, ≥2 tests per module, CI/CD, IaC | this file, `tests/` (200 tests), `Jenkinsfile`, `infra/terraform/` |
+| Extras: README, ≥2 tests per module, CI/CD, IaC | this file, `tests/` (202 tests), `Jenkinsfile`, `infra/terraform/` |
 
 | Stage 2 requirement | Where |
 |---|---|
@@ -310,7 +310,7 @@ Precision@K is low by construction: most questions have one or two relevant sect
 ## Tests
 
 ```bash
-make test        # 200 tests, no LLM, Docker or SMTP server needed
+make test        # 202 tests, no LLM, Docker or SMTP server needed
 make lint
 ```
 
