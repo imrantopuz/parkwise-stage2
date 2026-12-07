@@ -44,9 +44,12 @@ grep -q 'floors_layout#height_limits' /tmp/parkwise-chat3.json
 if [[ -n "${ADMIN_TOKEN}" ]]; then
   echo "Approval flow (Stage 2):"
   SESSION="smoke-hitl-$(date +%s)"
-  chat "Book a day pass in 5 days" >/dev/null
+  # A Tuesday at least 4 days ahead (the demo data sells out Saturdays) and a fresh plate per run.
+  DAY=$(python3 -c "import datetime as d; t=d.date.today()+d.timedelta(days=4); print(t+d.timedelta(days=(1-t.weekday())%7))")
+  PLATE="34 SMK $((RANDOM % 900 + 100))"
+  chat "Book a day pass for ${DAY}" >/dev/null
   chat "Smoke Test" >/dev/null
-  chat "34 SMK 101" >/dev/null
+  chat "${PLATE}" >/dev/null
   chat "yes" | tee /tmp/parkwise-chat4.json; echo
   grep -q '"status":"pending_approval"' /tmp/parkwise-chat4.json
   REF=$(python3 -c "import json; print(json.load(open('/tmp/parkwise-chat4.json'))['booking_created']['reference'])")
